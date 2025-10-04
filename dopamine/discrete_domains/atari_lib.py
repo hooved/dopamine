@@ -42,7 +42,6 @@ import math
 from absl import logging
 
 import ale_py
-from baselines.common import atari_wrappers
 import cv2
 import gin
 import gym as legacy_gym
@@ -127,6 +126,7 @@ def create_atari_environment(
     )
 
   if use_ppo_preprocessing:
+    from baselines.common import atari_wrappers
     env = atari_wrappers.NoopResetEnv(env, noop_max=30)
     env = atari_wrappers.MaxAndSkipEnv(env, skip=4)
     env = atari_wrappers.EpisodicLifeEnv(env)
