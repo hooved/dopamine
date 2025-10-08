@@ -518,6 +518,8 @@ class AtariPreprocessing(object):
 
     self.game_over = False
     self.lives = 0  # Will need to be set by reset().
+    self.capture_rgb = False
+    self.rgb = []
 
   @property
   def observation_space(self):
@@ -556,6 +558,7 @@ class AtariPreprocessing(object):
     self.lives = self.environment.env.ale.lives()
     self._fetch_grayscale_observation(self.screen_buffer[0])
     self.screen_buffer[1].fill(0)
+    if self.capture_rgb: self.rgb.append(self.environment.env.ale.getScreenRGB())
     return self._pool_and_resize()
 
   def render(self, mode):
@@ -606,6 +609,7 @@ class AtariPreprocessing(object):
         _, reward, terminated, truncated, info = self.environment.step(action)
         game_over = terminated or truncated
       accumulated_reward += reward
+      if self.capture_rgb: self.rgb.append(self.environment.env.ale.getScreenRGB())
 
       if self.terminal_on_life_loss:
         new_lives = self.environment.env.ale.lives()
