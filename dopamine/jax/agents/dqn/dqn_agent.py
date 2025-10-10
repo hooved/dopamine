@@ -280,6 +280,7 @@ class JaxDQNAgent(object):
       loss_type='mse',
       preprocess_fn=None,
       collector_allowlist=('tensorboard',),
+      replay_scheme='uniform',
   ):
     """Initializes the agent and constructs the necessary components.
 
@@ -383,7 +384,7 @@ class JaxDQNAgent(object):
     self.allow_partial_reload = allow_partial_reload
     self._loss_type = loss_type
     self._collector_allowlist = collector_allowlist
-    self._replay_scheme = 'uniform'
+    self._replay_scheme = replay_scheme
 
     self._rng = jax.random.PRNGKey(self._seed)
     state_shape = self.observation_shape + (stack_size,)
